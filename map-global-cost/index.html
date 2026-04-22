@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VA3: Global Cost of Living Interactive Map</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>VA3: Global Cost of Living Interactive Map</h1>
+    <p class="team-line">Map Team Southwest - Hieu Luong, Trinh Tran, Jacobie Fullerton</p>
+  </header>
+
+  <main class="app-shell">
+    <section class="map-panel" aria-label="World map">
+      <p class="map-subtitle" id="map-subtitle">
+        Color shows Cost of Living relative to NYC = 100. Hover over a country for details.
+      </p>
+      <div id="map" class="map" aria-label="Interactive choropleth map"></div>
+    </section>
+
+    <aside class="sidebar" aria-label="Controls and details">
+      <div class="sidebar-block">
+        <h2 class="sidebar-heading">Metric</h2>
+        <p class="sidebar-hint">All values are relative to New York City, USA = 100 (baseline).</p>
+        <label class="sr-only" for="metric-select">Primary metric</label>
+        <select id="metric-select" class="metric-select" aria-label="Select map metric"></select>
+      </div>
+
+      <div class="sidebar-block">
+        <h2 class="sidebar-heading">Audience mode</h2>
+        <p class="sidebar-hint">Pre-selects the metric most relevant to each group (per design brief).</p>
+        <div class="audience-row" role="group" aria-label="Audience presets">
+          <button type="button" class="audience-btn" data-audience="student">Student</button>
+          <button type="button" class="audience-btn" data-audience="professional">Professional</button>
+          <button type="button" class="audience-btn" data-audience="remote">Remote worker</button>
+        </div>
+      </div>
+
+      <div class="callout" id="remote-callout" hidden>
+        Showing Affordability Score: Countries where USD/EUR income stretches furthest (higher = local wages cover local costs better).
+      </div>
+
+      <div class="sidebar-block">
+        <h2 class="sidebar-heading">Legend</h2>
+        <p class="sidebar-hint" id="legend-caption">Bins use equal-frequency quantiles (quintiles) so outliers do not wash out variation.</p>
+        <div class="legend-bar" id="legend-bar" aria-hidden="true"></div>
+        <ul class="legend-labels" id="legend-labels"></ul>
+      </div>
+
+      <div class="sidebar-block hover-panel" id="hover-panel">
+        <h2 class="sidebar-heading">Hovered country</h2>
+        <p class="placeholder" id="hover-placeholder">Hover a country on the map to see its full index profile here.</p>
+        <div id="hover-detail" class="hover-detail" hidden></div>
+      </div>
+
+      <div class="sidebar-block detail-panel" id="detail-panel" hidden>
+        <div class="detail-panel-header">
+          <h2 class="sidebar-heading" id="detail-title">Country detail</h2>
+          <button type="button" class="detail-close" id="detail-close" aria-label="Close country detail">×</button>
+        </div>
+        <p class="modal-summary" id="detail-summary"></p>
+        <div class="modal-bars" id="detail-bars"></div>
+        <p class="modal-footnote">Bars compare this country to the global average across all countries in the dataset (after filtering missing/zero values).</p>
+      </div>
+
+      <div class="sidebar-block" id="top10-block" hidden>
+        <h2 class="sidebar-heading">Top 10 most affordable (Affordability Score)</h2>
+        <ol class="top10-list" id="top10-list"></ol>
+      </div>
+
+      <div class="sidebar-block disclaimer">
+        <strong>Projection note:</strong> Natural Earth balances shape and area but is not strictly equal-area; do not infer importance from country size alone.
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
